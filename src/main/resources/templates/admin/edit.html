@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>勤怠編集</title></head>
+<body>
+<h2>勤怠編集</h2>
+<p>従業員：<b th:text="${userName}"></b></p>
+
+<form th:action="@{/admin/attendances/update}" th:object="${form}" method="post">
+  <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+  <input type="hidden" th:field="*{id}" />
+
+  <p>勤務日：<span th:text="*{attendanceDate}"></span></p>
+
+  <p>
+    出勤：
+    <input type="datetime-local" th:field="*{clockInTime}" required />
+  </p>
+  <p>
+    退勤：
+    <input type="datetime-local" th:field="*{clockOutTime}" required />
+  </p>
+
+  <div th:if="${#fields.hasErrors('*')}" style="color:red">
+    <p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+  </div>
+
+  <button type="submit">保存</button>
+  <a th:href="@{/admin/attendances}">戻る</a>
+</form>
+</body>
+</html>
